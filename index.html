@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EcoAqtau — Ақтаудың Эко-Платформасы</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet" />
+        <style>
+            /* ==========================================================================
+       1. DESIGN TOKENS & CSS CUSTOM PROPERTIES
+       ========================================================================== */
+            :root {
+                --bg-primary: #f8fafc;
+                --bg-secondary: #f1f5f9;
+                --surface: #ffffff;
+                --surface-elevated: #ffffff;
+                --surface-glass: rgba(255, 255, 255, 0.82);
+                --accent-emerald: #059669;
+                --accent-emerald-hover: #047857;
+                --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+                --accent-sea: #0284c7;
+                --accent-sea-soft: rgba(2, 132, 199, 0.1);
+                --accent-amber: #d97706;
+                --accent-amber-soft: rgba(217, 119, 6, 0.12);
+                --text-primary: #0f172a;
+                --text-secondary: #475569;
+                --text-muted: #64748b;
+                --border-subtle: #e2e8f0;
+                --border-strong: #cbd5e1;
+                --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+                --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+                --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+                --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+                --radius-sm: 8px;
+                --radius-md: 12px;
+                --radius-lg: 18px;
+                --radius-xl: 24px;
+                --radius-full: 9999px;
+                --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+                --transition-base: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+                --container-max: 1240px;
+            }
+
+            [data-theme="dark"] {
+                --bg-primary: #090d16;
+                --bg-secondary: #111827;
+                --surface: #131c2e;
+                --surface-elevated: #1a253c;
+                --surface-glass: rgba(19, 28, 46, 0.84);
+                --accent-emerald: #10b981;
+                --accent-emerald-hover: #34d399;
+                --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+                --accent-sea: #38bdf8;
+                --accent-sea-soft: rgba(56, 189, 248, 0.14);
+                --accent-amber: #fbbf24;
+                --accent-amber-soft: rgba(251, 191, 36, 0.14);
+                --text-primary: #f1f5f9;
+                --text-secondary: #94a3b8;
+                --text-muted: #64748b;
+                --border-subtle: #1e293b;
+                --border-strong: #334155;
+                --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+                --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+                --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+                --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+            }
+
+            /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+                font-size: 16px;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            body {
+                background-color: var(--bg-primary);
+                color: var(--text-primary);
+                line-height: 1.6;
+                transition: background-color var(--transition-base), color var(--transition-base);
+                overflow-x: hidden;
+            }
+
+            img,
+            svg {
+                display: block;
+                max-width: 100%;
+            }
+
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+                color: inherit;
+            }
+
+            button {
+                cursor: pointer;
+                border: none;
+                background: none;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--accent-emerald);
+                outline-offset: 2px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: var(--container-max);
+                margin-inline: auto;
+                padding-inline: clamp(1rem, 3vw, 2rem);
+            }
+
+            /* ==========================================================================
+       3. NAVIGATION HEADER (GLASSMORPHISM)
+       ========================================================================== */
+            .navbar {
+                position: sticky;
+                top: 0;
+                z-index: 90;
+                background: var(--surface-glass);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--border-subtle);
+                transition: background-color var(--transition-base), border-color var(--transition-base);
+            }
+
+            .navbar-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 72px;
+                gap: 1rem;
+            }
+
+            .brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.75rem;
+                text-decoration: none;
+                color: var(--text-primary);
+                font-weight: 800;
+                font-size: 1.25rem;
+                letter-spacing: -0.02em;
+            }
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 11px;
+                background: linear-gradient(135deg, var(--accent-emerald), var(--accent-sea));
+                color: #ffffff;
+                display: grid;
+                place-items: center;
+                box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+                flex-shrink: 0;
+            }
+
+            .brand-sub {
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: var(--accent-emerald);
+                display: block;
+                line-height: 1;
+                margin-top: 2px;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                background: var(--bg-secondary);
+                padding: 0.3rem;
+                border-radius: var(--radius-full);
+                border: 1px solid var(--border-subtle);
+            }
+
+            .nav-link {
+                padding: 0.45rem 0.95rem;
+                border-radius: var(--radius-full);
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--text-secondary);
+                text-decoration: none;
+                transition: all var(--transition-fast);
+                white-space: nowrap;
+            }
+
+            .nav-link:hover {
+                color: var(--text-primary);
+            }
+
+            .nav-link.active {
+                background: var(--surface);
+                color: var(--text-primary);
+                font-weight: 600;
+                box-shadow: var(--shadow-xs);
+            }
+
+            .nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+            }
+
+            .eco-points-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                padding: 0.45rem 0.85rem;
+                border-radius: var(--radius-full);
+                background: var(--accent-emerald-soft);
+                color: var(--accent-emerald);
+                font-size: 0.82rem;
+                font-weight: 700;
+                border: 1px solid rgba(5, 150, 105, 0.2);
+                white-space: nowrap;
+            }
+
+            .icon-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: var(--radius-md);
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                color: var(--text-secondary);
+                display: grid;
+                place-items: center;
+                transition: all var(--transition-fast);
+            }
+
+            .icon-btn:hover {
+                color: var(--text-primary);
+                border-color: var(--border-strong);
+                transform: translateY(-1px);
+            }
+
+            /* ==========================================================================
+       4. BUTTONS & UI PRIMITIVES
+       ========================================================================== */
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0.68rem 1.25rem;
+                border-radius: var(--radius-md);
+                font-size: 0.9rem;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all var(--transition-fast);
+                white-space: nowrap;
+            }
+
+            .btn-primary {
+                background: var(--accent-emerald);
+                color: #ffffff;
+                box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+            }
+
+            .btn-primary:hover {
+                background: var(--accent-emerald-hover);
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
+            }
+
+            .btn-secondary {
+                background: var(--surface);
+                color: var(--text-primary);
+                border: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-xs);
+            }
+
+            .btn-secondary:hover {
+                border-color: var(--border-strong);
+                background: var(--bg-secondary);
+                transform: translateY(-1px);
+            }
+
+            .btn-ghost {
+                color: var(--text-secondary);
+                padding: 0.5rem 0.85rem;
+            }
+
+            .btn-ghost:hover {
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+            }
+
+            .btn-sm {
+                padding: 0.45rem 0.85rem;
+                font-size: 0.82rem;
+                border-radius: var(--radius-sm);
+            }
+
+            /* ==========================================================================
+       5. HERO SECTION & LIVE IMPACT DASHBOARD
+       ========================================================================== */
+            .hero {
+                position: relative;
+                padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3.5rem);
+                overflow: hidden;
+            }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                inset: -20% -10% auto -10%;
+                height: 520px;
+                background:
+                    radial-gradient(circle at 20% 25%, rgba(5, 150, 105, 0.12), transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.12), transparent 50%);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1.25fr 0.95fr;
+                gap: clamp(1.5rem, 4vw, 3rem);
+                align-items: center;
+            }
+
+            .hero-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.38rem 0.9rem;
+                border-radius: var(--radius-full);
+                background: var(--accent-sea-soft);
+                color: var(--accent-sea);
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin-bottom: 1.15rem;
+                border: 1px solid rgba(2, 132, 199, 0.2);
+            }
+
+            .pulse-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--accent-emerald);
+                box-shadow: 0 0 0 4px var(--accent-emerald-soft);
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+
+                50% {
+                    transform: scale(1.2);
+                    opacity: 0.7;
+                }
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 4.2vw, 3.25rem);
+                font-weight: 800;
+                line-height: 1.14;
+                letter-spacing: -0.03em;
+                margin-bottom: 1.1rem;
+            }
+
+            .hero-title span {
+                background: linear-gradient(135deg, var(--accent-emerald), var(--accent-sea));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .hero-desc {
+                font-size: clamp(1rem, 1.3vw, 1.125rem);
+                color: var(--text-secondary);
+                max-width: 58ch;
+                margin-bottom: 1.75rem;
+            }
+
+            .hero-cta-group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .impact-panel {
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-xl);
+                padding: 1.5rem;
+                box-shadow: var(--shadow-md);
+            }
+
+            .impact-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1.15rem;
+                padding-bottom: 0.85rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .impact-header-title {
+                font-size: 0.85rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--text-muted);
+            }
+
+            .impact-stats {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.85rem;
+            }
+
+            .stat-card {
+                background: var(--bg-primary);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+                transition: transform var(--transition-fast);
+            }
+
+            .stat-card:hover {
+                transform: translateY(-2px);
+            }
+
+            .stat-value {
+                font-size: 1.65rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                color: var(--text-primary);
+                line-height: 1.2;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+                color: var(--text-secondary);
+                margin-top: 0.25rem;
+            }
+
+            .caspian-banner {
+                margin-top: 0.9rem;
+                padding: 0.85rem 1rem;
+                border-radius: var(--radius-md);
+                background: linear-gradient(135deg, var(--accent-emerald-soft), var(--accent-sea-soft));
+                border: 1px solid rgba(5, 150, 105, 0.18);
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 0.84rem;
+                color: var(--text-primary);
+            }
+
+            /* ==========================================================================
+       6. SECTION STRUCTURE & TOOLBARS
+       ========================================================================== */
+            .section {
+                padding: clamp(2.5rem, 5vw, 4rem) 0;
+                border-top: 1px solid var(--border-subtle);
+            }
+
+            .section-header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 1.25rem;
+                margin-bottom: 1.75rem;
+            }
+
+            .section-tag {
+                display: inline-block;
+                font-size: 0.78rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--accent-emerald);
+                margin-bottom: 0.35rem;
+            }
+
+            .section-title {
+                font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                line-height: 1.2;
+            }
+
+            .section-subtitle {
+                color: var(--text-secondary);
+                font-size: 0.95rem;
+                margin-top: 0.35rem;
+                max-width: 62ch;
+            }
+
+            .toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .filter-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.45rem;
+            }
+
+            .pill {
+                padding: 0.48rem 0.95rem;
+                border-radius: var(--radius-full);
+                font-size: 0.84rem;
+                font-weight: 500;
+                background: var(--surface);
+                color: var(--text-secondary);
+                border: 1px solid var(--border-subtle);
+                transition: all var(--transition-fast);
+            }
+
+            .pill:hover {
+                border-color: var(--border-strong);
+                color: var(--text-primary);
+            }
+
+            .pill.active {
+                background: var(--text-primary);
+                color: var(--bg-primary);
+                border-color: var(--text-primary);
+                font-weight: 600;
+            }
+
+            .search-box {
+                position: relative;
+                min-width: 260px;
+                flex: 1;
+                max-width: 340px;
+            }
+
+            .search-box svg {
+                position: absolute;
+                left: 0.85rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--text-muted);
+                pointer-events: none;
+            }
+
+            .input-field {
+                width: 100%;
+                padding: 0.58rem 0.95rem;
+                border-radius: var(--radius-md);
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                color: var(--text-primary);
+                font-size: 0.9rem;
+                transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+            }
+
+            .search-box .input-field {
+                padding-left: 2.45rem;
+            }
+
+            .input-field:focus {
+                outline: none;
+                border-color: var(--accent-emerald);
+                box-shadow: 0 0 0 3px var(--accent-emerald-soft);
+            }
+
+            /* ==========================================================================
+       7. SECTION 1: RECYCLING POINTS & INTERACTIVE AKTAU MAP
+       ========================================================================== */
+            .view-toggle {
+                display: inline-flex;
+                background: var(--bg-secondary);
+                padding: 0.25rem;
+                border-radius: var(--radius-md);
+                border: 1px solid var(--border-subtle);
+            }
+
+            .view-toggle-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.42rem 0.85rem;
+                border-radius: var(--radius-sm);
+                font-size: 0.84rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+                transition: all var(--transition-fast);
+            }
+
+            .view-toggle-btn.active {
+                background: var(--surface);
+                color: var(--text-primary);
+                box-shadow: var(--shadow-xs);
+            }
+
+            .map-container {
+                display: none;
+                margin-bottom: 1.75rem;
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-xl);
+                overflow: hidden;
+                box-shadow: var(--shadow-sm);
+            }
+
+            .map-container.visible {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+            }
+
+            .map-svg-wrapper {
+                background: linear-gradient(160deg, rgba(2, 132, 199, 0.08), rgba(5, 150, 105, 0.05));
+                padding: 1.25rem;
+                position: relative;
+                border-right: 1px solid var(--border-subtle);
+                min-height: 340px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .map-pin {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+                transform-origin: center;
+            }
+
+            .map-pin:hover,
+            .map-pin.active {
+                transform: scale(1.16);
+            }
+
+            .map-sidebar {
+                padding: 1.5rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .points-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                gap: 1.25rem;
+            }
+
+            .point-card {
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-lg);
+                padding: 1.35rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 1.1rem;
+                box-shadow: var(--shadow-xs);
+                transition: all var(--transition-base);
+            }
+
+            .point-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-md);
+                border-color: var(--border-strong);
+            }
+
+            .point-card.highlighted {
+                border-color: var(--accent-emerald);
+                box-shadow: 0 0 0 3px var(--accent-emerald-soft), var(--shadow-md);
+            }
+
+            .point-top {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                padding: 0.28rem 0.65rem;
+                border-radius: var(--radius-full);
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+
+            .badge-emerald {
+                background: var(--accent-emerald-soft);
+                color: var(--accent-emerald);
+            }
+
+            .badge-sea {
+                background: var(--accent-sea-soft);
+                color: var(--accent-sea);
+            }
+
+            .badge-amber {
+                background: var(--accent-amber-soft);
+                color: var(--accent-amber);
+            }
+
+            .point-title {
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin-top: 0.55rem;
+                line-height: 1.35;
+            }
+
+            .point-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 0.55rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+            }
+
+            .point-meta-row {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.55rem;
+            }
+
+            .point-meta-row svg {
+                flex-shrink: 0;
+                margin-top: 3px;
+                color: var(--text-muted);
+            }
+
+            .tags-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+            }
+
+            .tag {
+                font-size: 0.76rem;
+                font-weight: 500;
+                padding: 0.24rem 0.6rem;
+                border-radius: 6px;
+                background: var(--bg-secondary);
+                color: var(--text-secondary);
+                border: 1px solid var(--border-subtle);
+            }
+
+            .point-actions {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                padding-top: 0.9rem;
+                border-top: 1px solid var(--border-subtle);
+            }
+
+            .point-actions .btn {
+                flex: 1;
+            }
+
+            /* ==========================================================================
+       8. SECTION 2: SECOND-LIFE MARKETPLACE (FREECYCLE BOARD)
+       ========================================================================== */
+            .market-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+                gap: 1.25rem;
+            }
+
+            .item-card {
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: all var(--transition-base);
+                box-shadow: var(--shadow-xs);
+            }
+
+            .item-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-md);
+                border-color: var(--border-strong);
+            }
+
+            .item-card.given {
+                opacity: 0.68;
+            }
+
+            .item-media {
+                position: relative;
+                height: 185px;
+                background: var(--bg-secondary);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+
+            .item-media img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .item-media-fallback {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                background: linear-gradient(135deg, var(--accent-emerald-soft), var(--accent-sea-soft));
+                color: var(--accent-emerald);
+                font-weight: 600;
+                font-size: 0.85rem;
+            }
+
+            .item-badges {
+                position: absolute;
+                top: 0.75rem;
+                left: 0.75rem;
+                right: 0.75rem;
+                display: flex;
+                justify-content: space-between;
+                gap: 0.5rem;
+            }
+
+            .item-badge-pill {
+                padding: 0.28rem 0.68rem;
+                border-radius: var(--radius-full);
+                font-size: 0.74rem;
+                font-weight: 700;
+                backdrop-filter: blur(8px);
+            }
+
+            .badge-free {
+                background: rgba(5, 150, 105, 0.92);
+                color: #ffffff;
+            }
+
+            .badge-swap {
+                background: rgba(2, 132, 199, 0.92);
+                color: #ffffff;
+            }
+
+            .badge-given {
+                background: rgba(15, 23, 42, 0.85);
+                color: #ffffff;
+            }
+
+            .item-body {
+                padding: 1.2rem;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                gap: 0.65rem;
+            }
+
+            .item-cat {
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: var(--accent-emerald);
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+
+            .item-title {
+                font-size: 1.05rem;
+                font-weight: 700;
+                line-height: 1.35;
+            }
+
+            .item-desc {
+                font-size: 0.86rem;
+                color: var(--text-secondary);
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .item-footer {
+                margin-top: auto;
+                padding-top: 0.85rem;
+                border-top: 1px solid var(--border-subtle);
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+            }
+
+            .item-location {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            .item-btn-row {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .item-btn-row .btn {
+                flex: 1;
+            }
+
+            /* ==========================================================================
+       9. SECTION 3: UPCYCLING VIDEO HUB
+       ========================================================================== */
+            .video-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 1.35rem;
+            }
+
+            .video-card {
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                box-shadow: var(--shadow-xs);
+                transition: all var(--transition-base);
+            }
+
+            .video-card:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-md);
+                border-color: var(--border-strong);
+            }
+
+            .video-thumb-wrap {
+                position: relative;
+                aspect-ratio: 16 / 9;
+                background: #0f172a;
+                overflow: hidden;
+                cursor: pointer;
+            }
+
+            .video-thumb-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                opacity: 0.88;
+                transition: transform 0.4s ease, opacity 0.3s ease;
+            }
+
+            .video-card:hover .video-thumb-wrap img {
+                transform: scale(1.04);
+                opacity: 0.95;
+            }
+
+            .play-overlay {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                background: linear-gradient(to top, rgba(15, 23, 42, 0.65), transparent 60%);
+            }
+
+            .play-circle {
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.95);
+                color: #0f172a;
+                display: grid;
+                place-items: center;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+                transition: transform var(--transition-fast);
+            }
+
+            .video-thumb-wrap:hover .play-circle {
+                transform: scale(1.1);
+                background: var(--accent-emerald);
+                color: #ffffff;
+            }
+
+            .video-duration {
+                position: absolute;
+                bottom: 0.7rem;
+                right: 0.75rem;
+                background: rgba(15, 23, 42, 0.85);
+                color: #ffffff;
+                font-size: 0.74rem;
+                font-weight: 600;
+                padding: 0.2rem 0.55rem;
+                border-radius: 6px;
+            }
+
+            .video-body {
+                padding: 1.3rem;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                gap: 0.8rem;
+            }
+
+            .video-title {
+                font-size: 1.06rem;
+                font-weight: 700;
+                line-height: 1.38;
+            }
+
+            .timestamps-box {
+                background: var(--bg-primary);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-md);
+                padding: 0.75rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.45rem;
+            }
+
+            .timestamps-label {
+                font-size: 0.74rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: var(--text-muted);
+            }
+
+            .timestamp-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                text-align: left;
+                font-size: 0.83rem;
+                color: var(--text-secondary);
+                padding: 0.28rem 0.45rem;
+                border-radius: 6px;
+                transition: background var(--transition-fast), color var(--transition-fast);
+            }
+
+            .timestamp-btn:hover {
+                background: var(--accent-emerald-soft);
+                color: var(--accent-emerald);
+            }
+
+            .ts-code {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 0.76rem;
+                font-weight: 700;
+                color: var(--accent-sea);
+                background: var(--accent-sea-soft);
+                padding: 0.12rem 0.42rem;
+                border-radius: 4px;
+            }
+
+            .video-footer {
+                margin-top: auto;
+                padding-top: 0.85rem;
+                border-top: 1px solid var(--border-subtle);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.6rem;
+            }
+
+            .btn-completed {
+                background: var(--accent-emerald-soft);
+                color: var(--accent-emerald);
+                border: 1px solid rgba(5, 150, 105, 0.25);
+            }
+
+            /* ==========================================================================
+       10. MODALS & TOAST NOTIFICATIONS
+       ========================================================================== */
+            .modal-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 200;
+                background: rgba(15, 23, 42, 0.65);
+                backdrop-filter: blur(6px);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+                overflow-y: auto;
+            }
+
+            .modal-backdrop.open {
+                display: flex;
+                animation: fadeIn 180ms ease-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .modal-dialog {
+                background: var(--surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-xl);
+                width: 100%;
+                max-width: 560px;
+                max-height: 90vh;
+                overflow-y: auto;
+                box-shadow: var(--shadow-lg);
+                animation: slideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .modal-dialog.modal-lg {
+                max-width: 820px;
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px) scale(0.98);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            .modal-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.25rem 1.5rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .modal-title {
+                font-size: 1.15rem;
+                font-weight: 700;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .form-group.full {
+                grid-column: 1 / -1;
+            }
+
+            .form-label {
+                font-size: 0.84rem;
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+            .form-error {
+                font-size: 0.78rem;
+                color: #ef4444;
+                display: none;
+            }
+
+            .form-group.has-error .form-error {
+                display: block;
+            }
+
+            .form-group.has-error .input-field {
+                border-color: #ef4444;
+            }
+
+            .image-upload-box {
+                border: 1.5px dashed var(--border-strong);
+                border-radius: var(--radius-md);
+                padding: 1rem;
+                text-align: center;
+                cursor: pointer;
+                background: var(--bg-primary);
+                transition: border-color var(--transition-fast);
+            }
+
+            .image-upload-box:hover {
+                border-color: var(--accent-emerald);
+            }
+
+            .video-embed-frame {
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                overflow: hidden;
+                border-radius: var(--radius-md);
+                background: #000;
+            }
+
+            .video-embed-frame iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+            .checklist-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.65rem;
+                padding: 0.65rem 0.85rem;
+                background: var(--bg-primary);
+                border: 1px solid var(--border-subtle);
+                border-radius: var(--radius-md);
+                font-size: 0.88rem;
+            }
+
+            .toast-container {
+                position: fixed;
+                bottom: 1.25rem;
+                right: 1.25rem;
+                z-index: 300;
+                display: flex;
+                flex-direction: column;
+                gap: 0.6rem;
+                max-width: 360px;
+            }
+
+            .toast {
+                background: var(--text-primary);
+                color: var(--bg-primary);
+                padding: 0.85rem 1.1rem;
+                border-radius: var(--radius-md);
+                box-shadow: var(--shadow-lg);
+                font-size: 0.88rem;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                animation: slideUp 200ms ease-out;
+            }
+
+            .empty-state {
+                grid-column: 1 / -1;
+                text-align: center;
+                padding: 3rem 1.5rem;
+                background: var(--surface);
+                border: 1px dashed var(--border-strong);
+                border-radius: var(--radius-lg);
+                color: var(--text-secondary);
+            }
+
+            /* ==========================================================================
+       11. FOOTER & RESPONSIVE ADAPTATIONS
+       ========================================================================== */
+            .footer {
+                border-top: 1px solid var(--border-subtle);
+                background: var(--surface);
+                padding: 2.5rem 0;
+                margin-top: 2rem;
+            }
+
+            .footer-inner {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.25rem;
+                font-size: 0.86rem;
+                color: var(--text-secondary);
+            }
+
+            @media (max-width: 960px) {
+                .hero-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .map-container.visible {
+                    grid-template-columns: 1fr;
+                }
+
+                .map-svg-wrapper {
+                    border-right: none;
+                    border-bottom: 1px solid var(--border-subtle);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .points-grid,
+                .video-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- ========================================================================
+       STICKY GLASSMORPHISM NAVIGATION BAR
+       ======================================================================== -->
+        <header class="navbar" role="banner">
+            <div class="container navbar-inner">
+                <a href="#top" class="brand" aria-label="EcoAqtau басты беті">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        </svg>
+                    </span>
+                    <span>
+                        EcoAqtau
+                        <span class="brand-sub">Ақтау Эко-Платформасы</span>
+                    </span>
+                </a>
+
+                <nav class="nav-links" aria-label="Негізгі навигация">
+                    <a href="#recycling" class="nav-link active" data-nav="recycling">Қабылдау нүктелері</a>
+                    <a href="#marketplace" class="nav-link" data-nav="marketplace">Екінші өмір</a>
+                    <a href="#upcycling" class="nav-link" data-nav="upcycling">Upcycling шеберханасы</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="eco-points-badge" title="Сіздің жинаған эко-ұпайларыңыз">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                        <span id="navEcoPoints">0</span> ұпай
+                    </div>
+
+                    <button type="button" class="icon-btn" id="themeToggleBtn"
+                        aria-label="Түнгі немесе күндізгі режимді ауыстыру" title="Тақырыпты ауыстыру">
+                        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" style="display:none;">
+                            <circle cx="12" cy="12" r="4" />
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- ======================================================================
+         HERO & LIVE IMPACT DASHBOARD
+         ====================================================================== -->
+            <section class="hero" aria-labelledby="heroHeading">
+                <div class="container hero-grid">
+                    <div>
+                        <div class="hero-kicker">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            Каспий жағалауының тазалығы — ортақ жауапкершілік
+                        </div>
+                        <h1 id="heroHeading" class="hero-title">
+                            Ақтауды бірге <span>таза әрі жасыл</span> қалаға айналдырайық
+                        </h1>
+                        <p class="hero-desc">
+                            Қайта өңдеу пункттері мен фандоматтардың нақты мекенжайын табыңыз, қолданыста болған жарамды
+                            заттарды тұрғындармен бөлісіңіз және пластик қалдықтардан пайдалы бұйым жасауды үйреніңіз.
+                        </p>
+                        <div class="hero-cta-group">
+                            <a href="#recycling" class="btn btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                Қабылдау нүктелерін көру
+                            </a>
+                            <button type="button" class="btn btn-secondary" id="heroPostItemBtn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                                Керек емес затты жариялау
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="impact-panel" aria-label="Ақтау эко-көрсеткіштері">
+                        <div class="impact-header">
+                            <span class="impact-header-title">Платформа көрсеткіштері</span>
+                            <span class="badge badge-emerald">Ақтау • Live</span>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="stat-card">
+                                <div class="stat-value" id="statPointsCount">5</div>
+                                <div class="stat-label">Қабылдау бекеті мен фандомат</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="statActiveListings">0</div>
+                                <div class="stat-label">Белсенді зат хабарландыруы</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="statGivenCount">0</div>
+                                <div class="stat-label">Екінші өмір алған заттар</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="statUserPoints">0</div>
+                                <div class="stat-label">Сіздің эко-ұпайыңыз</div>
+                            </div>
+                        </div>
+                        <div class="caspian-banner">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sea)"
+                                stroke-width="2" style="flex-shrink:0;">
+                                <path
+                                    d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                                <path
+                                    d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                                <path
+                                    d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                            </svg>
+                            <span>Бір тапсырылған пластик бөтелке Каспий теңізінің экожүйесін 450 жылдық ластанудан
+                                қорғайды.</span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ======================================================================
+         SECTION 1: RECYCLING POINTS & FANDOMATS DIRECTORY
+         ====================================================================== -->
+            <section id="recycling" class="section" aria-labelledby="recyclingHeading">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-tag">01 • Қайта өңдеу инфрақұрылымы</span>
+                            <h2 id="recyclingHeading" class="section-title">Қабылдау нүктелері мен Фандоматтар</h2>
+                            <p class="section-subtitle">
+                                Ақтау қаласындағы макулатура, пластик, электроника және алюминий қабылдайтын ресми
+                                орындардың мекенжайы мен жұмыс кестесі.
+                            </p>
+                        </div>
+
+                        <div class="view-toggle" role="group" aria-label="Көрініс режимі">
+                            <button type="button" class="view-toggle-btn active" id="viewListBtn" aria-pressed="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6" />
+                                    <line x1="8" y1="12" x2="21" y2="12" />
+                                    <line x1="8" y1="18" x2="21" y2="18" />
+                                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                                </svg>
+                                Тізім
+                            </button>
+                            <button type="button" class="view-toggle-btn" id="viewMapBtn" aria-pressed="false">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                                    <line x1="8" y1="2" x2="8" y2="18" />
+                                    <line x1="16" y1="6" x2="16" y2="22" />
+                                </svg>
+                                Ақтау картасы
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar: Filter Pills & Search -->
+                    <div class="toolbar">
+                        <div class="filter-pills" id="recyclingFilters" role="tablist"
+                            aria-label="Қалдық түрі бойынша сүзгі">
+                            <button type="button" class="pill active" data-filter="all">Барлығы</button>
+                            <button type="button" class="pill" data-filter="plastic">Пластик / ПЭТ</button>
+                            <button type="button" class="pill" data-filter="paper">Қағаз / Картон</button>
+                            <button type="button" class="pill" data-filter="electronics">Электроника</button>
+                            <button type="button" class="pill" data-filter="fandomat">Фандоматтар</button>
+                        </div>
+
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="search" id="recyclingSearch" class="input-field"
+                                placeholder="Шағынаудан немесе қалдық түрі..." aria-label="Қабылдау орнын іздеу" />
+                        </div>
+                    </div>
+
+                    <!-- Interactive Schematic SVG Map of Aktau -->
+                    <div id="aktauMapPanel" class="map-container" aria-label="Ақтау шағынаудандарының схемалық картасы">
+                        <div class="map-svg-wrapper">
+                            <svg viewBox="0 0 600 360" width="100%" height="100%" role="img"
+                                aria-label="Ақтау қаласының қабылдау нүктелері картасы">
+                                <!-- Caspian Sea Coastline -->
+                                <path d="M0,0 L165,0 C150,90 120,175 145,260 C160,310 185,340 205,360 L0,360 Z"
+                                    fill="rgba(2, 132, 199, 0.16)" />
+                                <path d="M165,0 C150,90 120,175 145,260 C160,310 185,340 205,360" fill="none"
+                                    stroke="var(--accent-sea)" stroke-width="2.5" stroke-dasharray="6 4" />
+                                <text x="26" y="175" fill="var(--accent-sea)" font-size="13" font-weight="700"
+                                    letter-spacing="1.5">КАСПИЙ ТЕҢІЗІ</text>
+
+                                <!-- Microdistrict Grid Blocks (Schematic Aktau Layout) -->
+                                <g stroke="var(--border-strong)" stroke-width="1" fill="var(--surface)" opacity="0.85">
+                                    <rect x="185" y="35" width="75" height="55" rx="8" />
+                                    <rect x="270" y="35" width="75" height="55" rx="8" />
+                                    <rect x="355" y="35" width="85" height="55" rx="8" />
+                                    <rect x="175" y="105" width="85" height="60" rx="8" />
+                                    <rect x="270" y="105" width="75" height="60" rx="8" />
+                                    <rect x="355" y="105" width="85" height="60" rx="8" />
+                                    <rect x="175" y="180" width="85" height="65" rx="8" />
+                                    <rect x="270" y="180" width="75" height="65" rx="8" />
+                                    <rect x="355" y="180" width="85" height="65" rx="8" />
+                                    <rect x="465" y="65" width="110" height="190" rx="12" fill="var(--bg-secondary)" />
+                                </g>
+
+                                <!-- District Labels -->
+                                <g fill="var(--text-muted)" font-size="11" font-weight="600" text-anchor="middle">
+                                    <text x="222" y="66">14-шағынаудан</text>
+                                    <text x="307" y="66">15-шағынаудан</text>
+                                    <text x="397" y="66">16-шағынаудан</text>
+                                    <text x="217" y="139">9 / 11-шағ.</text>
+                                    <text x="307" y="139">17-шағынаудан</text>
+                                    <text x="397" y="139">21-шағынаудан</text>
+                                    <text x="217" y="216">4 / 5-шағ.</text>
+                                    <text x="307" y="216">12-шағынаудан</text>
+                                    <text x="397" y="216">26 / 27-шағ.</text>
+                                    <text x="520" y="145">ӨНДІРІСТІК</text>
+                                    <text x="520" y="162">АЙМАҚ (ОРСА)</text>
+                                </g>
+
+                                <!-- Interactive Pins -->
+                                <g id="mapPinsLayer"></g>
+                            </svg>
+                        </div>
+
+                        <div class="map-sidebar" id="mapSelectedDetails">
+                            <div>
+                                <span class="badge badge-sea">Интерактивті карта</span>
+                                <h3 style="margin-top:0.65rem; font-size:1.15rem;">Картадағы белгіні таңдаңыз</h3>
+                                <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.4rem;">
+                                    Ақтау шағынаудандары мен өндірістік аймақтағы нүктелерді басып, нақты мекенжайы мен
+                                    қабылдайтын шикізат түрлерін көріңіз.
+                                </p>
+                            </div>
+                            <div
+                                style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-muted);">
+                                Кеңес: Жасыл белгілер — ірі қабылдау базалары, көк белгілер — 24/7 және сауда
+                                орталықтарындағы фандоматтар.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recycling Cards Grid -->
+                    <div class="points-grid" id="recyclingGrid"></div>
+                </div>
+            </section>
+
+            <!-- ======================================================================
+         SECTION 2: SECOND-LIFE COMMUNITY MARKETPLACE
+         ====================================================================== -->
+            <section id="marketplace" class="section" aria-labelledby="marketplaceHeading">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-tag">02 • Шеңберлі экономика (Circular Economy)</span>
+                            <h2 id="marketplaceHeading" class="section-title">Екінші өмір — Зат алмасу алаңы</h2>
+                            <p class="section-subtitle">
+                                Өзіңізге қажет емес, бірақ жағдайы жақсы заттарды қоқысқа тастамай, Ақтау тұрғындарына
+                                тегін беріңіз немесе айырбастаңыз.
+                            </p>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" id="openPostModalBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.3">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            Зат жариялау
+                        </button>
+                    </div>
+
+                    <!-- Marketplace Toolbar -->
+                    <div class="toolbar">
+                        <div class="filter-pills" id="marketCategoryFilters">
+                            <button type="button" class="pill active" data-cat="all">Барлығы</button>
+                            <button type="button" class="pill" data-cat="Балалар заттары">Балалар заттары</button>
+                            <button type="button" class="pill" data-cat="Кітаптар">Кітаптар</button>
+                            <button type="button" class="pill" data-cat="Жиһаз">Жиһаз</button>
+                            <button type="button" class="pill" data-cat="Киім-кешек">Киім-кешек</button>
+                            <button type="button" class="pill" data-cat="Тұрмыстық заттар">Тұрмыстық заттар</button>
+                            <button type="button" class="pill" data-cat="Техника">Техника</button>
+                        </div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+                            <select id="marketTypeFilter" class="input-field" style="width:auto;"
+                                aria-label="Берілу түрі">
+                                <option value="all">Барлық түрлері</option>
+                                <option value="free">Тек тегін</option>
+                                <option value="swap">Айырбас</option>
+                            </select>
+
+                            <div class="search-box" style="min-width:220px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                </svg>
+                                <input type="search" id="marketSearch" class="input-field"
+                                    placeholder="Атауы немесе шағынаудан..." aria-label="Заттарды іздеу" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marketplace Items Grid -->
+                    <div class="market-grid" id="marketGrid"></div>
+                </div>
+            </section>
+
+            <!-- ======================================================================
+         SECTION 3: DIY UPCYCLING VIDEO WORKSHOP
+         ====================================================================== -->
+            <section id="upcycling" class="section" aria-labelledby="upcyclingHeading">
+                <div class="container">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-tag">03 • Шығармашылық қайта өңдеу (DIY Upcycling)</span>
+                            <h2 id="upcyclingHeading" class="section-title">Upcycling шеберханасы — Бейнесабақтар</h2>
+                            <p class="section-subtitle">
+                                Пластик бөтелкелер мен тұрмыстық қаптамалардан күнделікті өмірге пайдалы бұйым жасау
+                                нұсқаулықтары. Бейнені қарап, тапсырманы орындағаныңыз үшін +50 эко-ұпай алыңыз.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="filter-pills" id="videoCategoryFilters">
+                            <button type="button" class="pill active" data-vcat="all">Барлық бейнелер</button>
+                            <button type="button" class="pill" data-vcat="Пластик бөтелкелер">Пластик
+                                бөтелкелер</button>
+                            <button type="button" class="pill" data-vcat="Органайзерлер">Органайзерлер</button>
+                            <button type="button" class="pill" data-vcat="Үй декоры">Үй декоры</button>
+                        </div>
+                    </div>
+
+                    <div class="video-grid" id="videoGrid"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div>
+                    <strong style="color:var(--text-primary);">EcoAqtau</strong> — Ақтау қаласының экологиялық
+                    бастамалар мен шеңберлі экономика платформасы.
+                </div>
+                <div>
+                    Маңғыстау облысы, Ақтау қаласы • 2026
+                </div>
+            </div>
+        </footer>
+
+        <!-- ========================================================================
+       MODAL 1: POST SECOND-LIFE ITEM
+       ======================================================================== -->
+        <div class="modal-backdrop" id="postItemModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h3 id="postModalTitle" class="modal-title">Жарамды затты жариялау</h3>
+                    <button type="button" class="icon-btn" data-close-modal="postItemModal" aria-label="Жабу">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <form id="postItemForm" class="modal-body" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group full" id="fgTitle">
+                            <label for="itemTitleInput" class="form-label">Заттың атауы *</label>
+                            <input type="text" id="itemTitleInput" class="input-field"
+                                placeholder="Мысалы: Балалар велосипеді немесе кітаптар жинағы" required />
+                            <span class="form-error">Заттың атауын кемінде 3 таңбамен енгізіңіз</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemCategoryInput" class="form-label">Санаты *</label>
+                            <select id="itemCategoryInput" class="input-field">
+                                <option value="Балалар заттары">Балалар заттары</option>
+                                <option value="Кітаптар">Кітаптар</option>
+                                <option value="Жиһаз">Жиһаз</option>
+                                <option value="Киім-кешек">Киім-кешек</option>
+                                <option value="Тұрмыстық заттар">Тұрмыстық заттар</option>
+                                <option value="Техника">Техника</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemConditionInput" class="form-label">Заттың күйі *</label>
+                            <select id="itemConditionInput" class="input-field">
+                                <option value="Жаңа дерлік">Жаңа дерлік</option>
+                                <option value="Жақсы">Жақсы</option>
+                                <option value="Қолданылған">Қолданылған</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemTypeInput" class="form-label">Берілу түрі *</label>
+                            <select id="itemTypeInput" class="input-field">
+                                <option value="free">Тегін беремін</option>
+                                <option value="swap">Айырбас (басқа затқа)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemDistrictInput" class="form-label">Ақтау шағынауданы *</label>
+                            <select id="itemDistrictInput" class="input-field"></select>
+                        </div>
+
+                        <div class="form-group full" id="fgContact">
+                            <label for="itemContactInput" class="form-label">Байланыс нөмірі немесе Telegram *</label>
+                            <input type="text" id="itemContactInput" class="input-field"
+                                placeholder="+7 701 000-00-00 немесе @username" required />
+                            <span class="form-error">Байланыс дерегін енгізіңіз</span>
+                        </div>
+
+                        <div class="form-group full" id="fgDesc">
+                            <label for="itemDescInput" class="form-label">Қысқаша сипаттама *</label>
+                            <textarea id="itemDescInput" rows="3" class="input-field"
+                                placeholder="Заттың өлшемі, ерекшелігі және алып кету уақыты туралы жазыңыз..."
+                                required></textarea>
+                            <span class="form-error">Сипаттаманы толтырыңыз</span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label">Фотосурет (міндетті емес)</label>
+                            <label class="image-upload-box" for="itemImageInput">
+                                <input type="file" id="itemImageInput" accept="image/*" style="display:none;" />
+                                <span id="imageUploadLabel" style="font-size:0.86rem; color:var(--text-secondary);">
+                                    Сурет таңдау үшін басыңыз (JPG, PNG)
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1.4rem;">
+                        <button type="button" class="btn btn-secondary" data-close-modal="postItemModal">Бас
+                            тарту</button>
+                        <button type="submit" class="btn btn-primary">Жариялау (+30 ұпай)</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================================================
+       MODAL 2: POINT DETAILS & SORTING CHECKLIST
+       ======================================================================== -->
+        <div class="modal-backdrop" id="pointDetailModal" role="dialog" aria-modal="true"
+            aria-labelledby="pointModalTitle">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h3 id="pointModalTitle" class="modal-title">Қабылдау орны туралы</h3>
+                    <button type="button" class="icon-btn" data-close-modal="pointDetailModal" aria-label="Жабу">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body" id="pointModalBody"></div>
+            </div>
+        </div>
+
+        <!-- ========================================================================
+       MODAL 3: MARKETPLACE ITEM CONTACT MODAL
+       ======================================================================== -->
+        <div class="modal-backdrop" id="contactItemModal" role="dialog" aria-modal="true"
+            aria-labelledby="contactModalTitle">
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h3 id="contactModalTitle" class="modal-title">Иесімен байланысу</h3>
+                    <button type="button" class="icon-btn" data-close-modal="contactItemModal" aria-label="Жабу">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body" id="contactModalBody"></div>
+            </div>
+        </div>
+
+        <!-- ========================================================================
+       MODAL 4: YOUTUBE VIDEO PLAYER MODAL
+       ======================================================================== -->
+        <div class="modal-backdrop" id="videoPlayerModal" role="dialog" aria-modal="true"
+            aria-labelledby="videoModalTitle">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-header">
+                    <h3 id="videoModalTitle" class="modal-title">Бейнесабақ</h3>
+                    <button type="button" class="icon-btn" data-close-modal="videoPlayerModal" aria-label="Жабу">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body" id="videoModalBody"></div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION REGION -->
+        <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+        <script>
+            /**
+             * ==========================================================================
+             * EcoAqtau — Enterprise Single-File Architecture
+             * Modules: DataSeed, Store (LocalStorage Persistence), UIRenderer, ModalManager,
+             *          ToastSystem, AppController
+             * ==========================================================================
+             */
+            (function () {
+                'use strict';
+
+                /* ------------------------------------------------------------------------
+                   1. STATIC DATA & INITIAL SEEDS (AKTAU CONTEXT)
+                   ------------------------------------------------------------------------ */
+                const RECYCLING_POINTS = [
+                    {
+                        id: 'eco-waste-orsa',
+                        name: 'Eco Waste Aqtau — Негізгі қабылдау базасы',
+                        typeBadge: 'Қабылдау базасы',
+                        badgeClass: 'badge-emerald',
+                        categories: ['plastic', 'paper', 'electronics'],
+                        address: 'Өндірістік аймақ, ОРСА базасы, №5000/1 қойма, Ақтау',
+                        hours: 'Дүйсенбі – Сенбі: 09:00 – 18:00 (Жексенбі демалыс)',
+                        phone: '+7 (702) 626-58-56',
+                        materials: ['Макулатура / Картон', 'ПЭТ-бөтелкелер', 'Полиэтилен (ПВД, ПНД)', 'Электронды қалдықтар (компьютер, монитор)'],
+                        note: 'Ірі көлемдегі шикізатты өткізер алдында телефон арқылы қоңырау шалып нақтылаған жөн.',
+                        mapCoords: { x: 515, y: 112 },
+                        pinColor: '#059669'
+                    },
+                    {
+                        id: 'eco-waste-21',
+                        name: 'Eco Waste Aqtau — 21-шағынаудан бекеті',
+                        typeBadge: 'Қалалық бекет',
+                        badgeClass: 'badge-emerald',
+                        categories: ['plastic', 'paper'],
+                        address: '21-шағынаудан, тұрғын үй алабы маңы, Ақтау',
+                        hours: 'Дүйсенбі – Сенбі: 09:00 – 18:00',
+                        phone: '+7 (707) 951-03-17',
+                        materials: ['Пластик бөтелкелер', 'Картон және кеңсе қағазы', 'Полиэтилен пленка'],
+                        note: 'Тұрғындарға жақын орналасқан сұрыпталған шикізат қабылдау нүктесі.',
+                        mapCoords: { x: 397, y: 122 },
+                        pinColor: '#059669'
+                    },
+                    {
+                        id: 'fandomat-saya-park',
+                        name: 'Фандомат — ТРЦ Saya Park',
+                        typeBadge: 'Автоматты фандомат',
+                        badgeClass: 'badge-sea',
+                        categories: ['plastic', 'fandomat'],
+                        address: '16-шағынаудан, ТРЦ Saya Park сауда орталығы аумағы',
+                        hours: 'Күн сайын: 10:00 – 22:00',
+                        phone: 'Ақпараттық қызмет: ТРЦ әкімшілігі',
+                        materials: ['Пластик ПЭТ-бөтелкелер (2 л дейін)', 'Алюминий сусын құтылары'],
+                        note: 'Бөтелкелер таза, іші бос және штрих-коды бүлінбеген болуы тиіс. Бонустық жүйе қарастырылған.',
+                        mapCoords: { x: 397, y: 52 },
+                        pinColor: '#0284c7'
+                    },
+                    {
+                        id: 'fandomat-embankment',
+                        name: 'Фандомат — Теңіз жағалауы (14-шағынаудан)',
+                        typeBadge: 'Zero Waste Нүктесі',
+                        badgeClass: 'badge-sea',
+                        categories: ['plastic', 'fandomat'],
+                        address: '14-шағынаудан, Каспий теңізі жағалауы серуен аймағы',
+                        hours: 'Тәулік бойы (24/7)',
+                        phone: 'Қалалық эко-мониторинг',
+                        materials: ['Сусыннан босаған ПЭТ-бөтелкелер', 'Алюминий банкалар'],
+                        note: 'Жағалау тазалығын сақтауға арналған автоматтандырылған қабылдау құрылғысы.',
+                        mapCoords: { x: 205, y: 55 },
+                        pinColor: '#0284c7'
+                    },
+                    {
+                        id: 'glass-metal-point',
+                        name: 'Шыны және түсті металл қабылдау пункті',
+                        typeBadge: 'Арнайы пункт',
+                        badgeClass: 'badge-amber',
+                        categories: ['electronics'],
+                        address: 'Өндірістік аймақ, 2-өткел, Ақтау',
+                        hours: 'Дүйсенбі – Жұма: 09:00 – 17:30',
+                        phone: '+7 (701) 418-92-10',
+                        materials: ['Шыны ыдыстар', 'Алюминий және мыс қалдықтары', 'Тұрмыстық металл бұйымдар'],
+                        note: 'Қауіпсіздік талаптарына сай шыны ыдыстарды бөлек жәшікте тапсыру ұсынылады.',
+                        mapCoords: { x: 515, y: 205 },
+                        pinColor: '#d97706'
+                    }
+                ];
+
+                const INITIAL_LISTINGS = [
+                    {
+                        id: 'item-101',
+                        title: 'Балалар велосипеді (6–9 жасқа арналған)',
+                        category: 'Балалар заттары',
+                        condition: 'Жақсы',
+                        type: 'free',
+                        district: '14-шағынаудан',
+                        contact: '+7 (701) 554-19-82',
+                        description: 'Дөңгелектері бүтін, тежегіші жақсы жұмыс істейді. Баламыз өсіп кеткендіктен мұқтаж отбасыға тегін береміз.',
+                        image: '',
+                        status: 'active',
+                        createdAt: 'Бүгін, 11:20'
+                    },
+                    {
+                        id: 'item-102',
+                        title: 'Көркем әдебиет пен ҰБТ дайындық кітаптары (12 дана)',
+                        category: 'Кітаптар',
+                        condition: 'Жаңа дерлік',
+                        type: 'free',
+                        district: '17-шағынаудан',
+                        contact: '@aidar_aqtau (Telegram)',
+                        description: 'Қазақ әдебиеті классикасы және математика, физика пәндерінен анықтамалықтар. Барлығы ұқыпты сақталған.',
+                        image: '',
+                        status: 'active',
+                        createdAt: 'Бүгін, 09:45'
+                    },
+                    {
+                        id: 'item-103',
+                        title: 'Жазу үстелі және кеңсе орындығы',
+                        category: 'Жиһаз',
+                        condition: 'Жақсы',
+                        type: 'swap',
+                        district: '27-шағынаудан',
+                        contact: '+7 (705) 812-44-09',
+                        description: 'Оқушыға өте ыңғайлы ағаш жазу үстелі. Бөлме өсімдіктеріне немесе кітап сөресіне айырбастауға болады.',
+                        image: '',
+                        status: 'active',
+                        createdAt: 'Кеше'
+                    },
+                    {
+                        id: 'item-104',
+                        title: 'Қысқы балалар күртешесі мен етігі (өлшемі 34)',
+                        category: 'Киім-кешек',
+                        condition: 'Жаңа дерлік',
+                        type: 'free',
+                        district: '11-шағынаудан',
+                        contact: '+7 (702) 339-70-15',
+                        description: 'Таза жуылған, сыдырмалары бүтін. Ақтаудың желді ауа райына өте жылы күртеше.',
+                        image: '',
+                        status: 'active',
+                        createdAt: 'Кеше'
+                    },
+                    {
+                        id: 'item-105',
+                        title: 'Ас үй ыдыстары мен шыны банкалар жиынтығы',
+                        category: 'Тұрмыстық заттар',
+                        condition: 'Қолданылған',
+                        type: 'free',
+                        district: '8-шағынаудан',
+                        contact: '+7 (778) 901-23-67',
+                        description: 'Көшуге байланысты таза фарфор тәрелкелер мен тосап жабуға арналған шыны банкаларды тегін таратамын.',
+                        image: '',
+                        status: 'given',
+                        createdAt: '2 күн бұрын'
+                    }
+                ];
+
+                const UPCYCLING_VIDEOS = [
+                    {
+                        id: 'vid-1',
+                        youtubeId: 'w5rEZcXDmAo',
+                        title: 'DIY: Пластик бөтелкелер мен контейнерлерден пайдалы заттар жасау',
+                        category: 'Пластик бөтелкелер',
+                        duration: '10:45',
+                        difficulty: 'Оңай',
+                        materials: ['Пластик бөтелкелер', 'Қайшы / кеңсе пышағы', 'Үтік', 'Сыдырма (молния)'],
+                        timestamps: [
+                            { time: '01:22', seconds: 82, label: 'Қаламсауыт және ас құралдарына арналған қап жасау' },
+                            { time: '05:32', seconds: 332, label: 'Бөтелке мойындарынан ұсақ заттар органайзері' },
+                            { time: '07:28', seconds: 448, label: 'Пластикті термиялық өңдеп кітап мұқабасын безендіру' }
+                        ]
+                    },
+                    {
+                        id: 'vid-2',
+                        youtubeId: 'STU9w1xiqoU',
+                        title: 'Сұйық ұнтақ бөтелкелерінен бөлме өсімдіктеріне арналған сәнді кашпо',
+                        category: 'Үй декоры',
+                        duration: '08:18',
+                        difficulty: 'Орташа',
+                        materials: ['Тығыз пластик бөтелке', 'Маркер', 'Акрил бояу', 'Дренаж тескіш'],
+                        timestamps: [
+                            { time: '00:45', seconds: 45, label: 'Бөтелке пішінін белгілеу және кесу техникасы' },
+                            { time: '03:50', seconds: 230, label: 'Бөлшектерді біріктіру және жиектерін тегістеу' },
+                            { time: '06:15', seconds: 375, label: 'Дренаждық саңылаулар жасау және гүл отырғызу' }
+                        ]
+                    },
+                    {
+                        id: 'vid-3',
+                        youtubeId: '3KHYzFuDKqw',
+                        title: 'Пластик бөтелкелерді тұрмыста қайта қолданудың 17 тиімді тәсілі',
+                        category: 'Органайзерлер',
+                        duration: '12:10',
+                        difficulty: 'Оңай',
+                        materials: ['Әртүрлі көлемдегі ПЭТ бөтелкелер', 'Желім тапаншасы', 'Қайшы'],
+                        timestamps: [
+                            { time: '01:05', seconds: 65, label: 'Ас үйге арналған сусымалы өнімдер диспенсері' },
+                            { time: '04:40', seconds: 280, label: 'Жуынатын бөлмеге арналған ілмелі органайзер' },
+                            { time: '09:12', seconds: 552, label: 'Өсімдіктерді автоматты суару жүйесі' }
+                        ]
+                    }
+                ];
+
+                /* ------------------------------------------------------------------------
+                   2. STATE STORE WITH LOCALSTORAGE PERSISTENCE
+                   ------------------------------------------------------------------------ */
+                const STORAGE_KEYS = {
+                    THEME: 'ecoaqtau_theme_v1',
+                    LISTINGS: 'ecoaqtau_listings_v1',
+                    POINTS: 'ecoaqtau_points_v1',
+                    COMPLETED_VIDEOS: 'ecoaqtau_completed_videos_v1'
+                };
+
+                const Store = {
+                    state: {
+                        theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'light',
+                        listings: JSON.parse(localStorage.getItem(STORAGE_KEYS.LISTINGS) || 'null') || INITIAL_LISTINGS,
+                        ecoPoints: parseInt(localStorage.getItem(STORAGE_KEYS.POINTS) || '120', 10),
+                        completedVideos: JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED_VIDEOS) || '[]'),
+                        recyclingFilter: 'all',
+                        recyclingSearch: '',
+                        selectedMapPointId: 'eco-waste-orsa',
+                        marketCategory: 'all',
+                        marketType: 'all',
+                        marketSearch: '',
+                        videoCategory: 'all'
+                    },
+
+                    save() {
+                        localStorage.setItem(STORAGE_KEYS.THEME, this.state.theme);
+                        localStorage.setItem(STORAGE_KEYS.LISTINGS, JSON.stringify(this.state.listings));
+                        localStorage.setItem(STORAGE_KEYS.POINTS, String(this.state.ecoPoints));
+                        localStorage.setItem(STORAGE_KEYS.COMPLETED_VIDEOS, JSON.stringify(this.state.completedVideos));
+                    },
+
+                    addPoints(amount) {
+                        this.state.ecoPoints += amount;
+                        this.save();
+                        Renderer.renderMetrics();
+                    },
+
+                    addListing(newItem) {
+                        this.state.listings.unshift(newItem);
+                        this.addPoints(30);
+                        this.save();
+                        Renderer.renderMarketplace();
+                    },
+
+                    markListingGiven(id) {
+                        const target = this.state.listings.find((item) => item.id === id);
+                        if (target && target.status !== 'given') {
+                            target.status = 'given';
+                            this.addPoints(20);
+                            this.save();
+                            Renderer.renderMarketplace();
+                            Toast.show('Зат «Берілді» деп белгіленді (+20 эко-ұпай)!');
+                        }
+                    },
+
+                    toggleVideoCompleted(videoId) {
+                        const idx = this.state.completedVideos.indexOf(videoId);
+                        if (idx === -1) {
+                            this.state.completedVideos.push(videoId);
+                            this.addPoints(50);
+                            Toast.show('Құттықтаймыз! Бейнесабақ орындалды (+50 эко-ұпай)');
+                        } else {
+                            this.state.completedVideos.splice(idx, 1);
+                            this.state.ecoPoints = Math.max(0, this.state.ecoPoints - 50);
+                            Toast.show('Белгі алынып тасталды');
+                        }
+                        this.save();
+                        Renderer.renderMetrics();
+                        Renderer.renderVideos();
+                    }
+                };
+
+                /* ------------------------------------------------------------------------
+                   3. TOAST & MODAL MANAGERS
+                   ------------------------------------------------------------------------ */
+                const Toast = {
+                    show(message) {
+                        const container = document.getElementById('toastContainer');
+                        const el = document.createElement('div');
+                        el.className = 'toast';
+                        el.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>${escapeHTML(message)}</span>
+          `;
+                        container.appendChild(el);
+                        setTimeout(() => {
+                            el.style.opacity = '0';
+                            el.style.transform = 'translateY(8px)';
+                            el.style.transition = 'all 200ms ease';
+                            setTimeout(() => el.remove(), 220);
+                        }, 3200);
+                    }
+                };
+
+                const Modal = {
+                    open(id) {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.classList.add('open');
+                            document.body.style.overflow = 'hidden';
+                        }
+                    },
+                    close(id) {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.classList.remove('open');
+                            document.body.style.overflow = '';
+                            if (id === 'videoPlayerModal') {
+                                document.getElementById('videoModalBody').innerHTML = '';
+                            }
+                        }
+                    }
+                };
+
+                /* ------------------------------------------------------------------------
+                   4. SECURITY & UTILITY HELPERS
+                   ------------------------------------------------------------------------ */
+                function escapeHTML(str) {
+                    const div = document.createElement('div');
+                    div.textContent = str;
+                    return div.innerHTML;
+                }
+
+                function copyToClipboard(text) {
+                    const temp = document.createElement('textarea');
+                    temp.value = text;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        Toast.show(`Көшірілді: ${text}`);
+                    } catch (err) {
+                        Toast.show('Көшіру мүмкін болмады');
+                    }
+                    document.body.removeChild(temp);
+                }
+
+                /* ------------------------------------------------------------------------
+                   5. UI RENDERER MODULE
+                   ------------------------------------------------------------------------ */
+                const Renderer = {
+                    initDistrictSelect() {
+                        const select = document.getElementById('itemDistrictInput');
+                        const options = [];
+                        for (let i = 1; i <= 35; i++) {
+                            options.push(`<option value="${i}-шағынаудан">${i}-шағынаудан</option>`);
+                        }
+                        options.push('<option value="Өмірзақ ауылы">Өмірзақ ауылы</option>');
+                        options.push('<option value="Приморский тұрғын массиві">Приморский тұрғын массиві</option>');
+                        select.innerHTML = options.join('');
+                        select.value = '14-шағынаудан';
+                    },
+
+                    applyTheme() {
+                        const isDark = Store.state.theme === 'dark';
+                        document.documentElement.setAttribute('data-theme', Store.state.theme);
+                        document.getElementById('themeIconSun').style.display = isDark ? 'block' : 'none';
+                        document.getElementById('themeIconMoon').style.display = isDark ? 'none' : 'block';
+                    },
+
+                    renderMetrics() {
+                        const activeCount = Store.state.listings.filter((i) => i.status === 'active').length;
+                        const givenCount = Store.state.listings.filter((i) => i.status === 'given').length;
+
+                        document.getElementById('navEcoPoints').textContent = Store.state.ecoPoints;
+                        document.getElementById('statUserPoints').textContent = Store.state.ecoPoints;
+                        document.getElementById('statActiveListings').textContent = activeCount;
+                        document.getElementById('statGivenCount').textContent = givenCount;
+                    },
+
+                    renderMapPins() {
+                        const layer = document.getElementById('mapPinsLayer');
+                        layer.innerHTML = RECYCLING_POINTS.map((pt, idx) => {
+                            const isSelected = Store.state.selectedMapPointId === pt.id;
+                            return `
+              <g class="map-pin ${isSelected ? 'active' : ''}" data-map-pin="${pt.id}" transform="translate(${pt.mapCoords.x}, ${pt.mapCoords.y})">
+                <circle r="${isSelected ? 18 : 14}" fill="${pt.pinColor}" opacity="0.22" />
+                <circle r="11" fill="${pt.pinColor}" stroke="#ffffff" stroke-width="2.5" />
+                <text y="4" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">${idx + 1}</text>
+              </g>
+            `;
+                        }).join('');
+
+                        this.renderMapSidebar();
+                    },
+
+                    renderMapSidebar() {
+                        const pt = RECYCLING_POINTS.find((p) => p.id === Store.state.selectedMapPointId) || RECYCLING_POINTS[0];
+                        const sidebar = document.getElementById('mapSelectedDetails');
+                        sidebar.innerHTML = `
+            <div>
+              <span class="badge ${pt.badgeClass}">${escapeHTML(pt.typeBadge)}</span>
+              <h3 style="margin-top:0.65rem; font-size:1.12rem; line-height:1.35;">${escapeHTML(pt.name)}</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin-top:0.55rem;">
+                <strong>Мекенжайы:</strong> ${escapeHTML(pt.address)}
+              </p>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin-top:0.35rem;">
+                <strong>Жұмыс уақыты:</strong> ${escapeHTML(pt.hours)}
+              </p>
+              <div class="tags-list" style="margin-top:0.75rem;">
+                ${pt.materials.map((m) => `<span class="tag">${escapeHTML(m)}</span>`).join('')}
+              </div>
+            </div>
+            <div style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid var(--border-subtle); display:flex; gap:0.5rem;">
+              <button type="button" class="btn btn-primary btn-sm" data-open-point="${pt.id}">Тапсыру ережесі</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-scroll-point="${pt.id}">Карточкаға өту</button>
+            </div>
+          `;
+                    },
+
+                    renderRecyclingPoints() {
+                        const grid = document.getElementById('recyclingGrid');
+                        const query = Store.state.recyclingSearch.trim().toLowerCase();
+                        const filter = Store.state.recyclingFilter;
+
+                        const filtered = RECYCLING_POINTS.filter((pt) => {
+                            const matchesCat = filter === 'all' || pt.categories.includes(filter);
+                            const matchesQuery =
+                                !query ||
+                                pt.name.toLowerCase().includes(query) ||
+                                pt.address.toLowerCase().includes(query) ||
+                                pt.materials.some((m) => m.toLowerCase().includes(query));
+                            return matchesCat && matchesQuery;
+                        });
+
+                        if (!filtered.length) {
+                            grid.innerHTML = `
+              <div class="empty-state">
+                <strong>Сұраныс бойынша қабылдау нүктесі табылмады</strong>
+                <p style="margin-top:0.35rem; font-size:0.88rem;">Басқа шағынаудан атауын немесе қалдық санатын таңдап көріңіз.</p>
+              </div>
+            `;
+                            return;
+                        }
+
+                        grid.innerHTML = filtered.map((pt) => `
+            <article class="point-card ${Store.state.selectedMapPointId === pt.id ? 'highlighted' : ''}" id="card-${pt.id}">
+              <div>
+                <div class="point-top">
+                  <span class="badge ${pt.badgeClass}">${escapeHTML(pt.typeBadge)}</span>
+                  <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Ақтау</span>
+                </div>
+                <h3 class="point-title">${escapeHTML(pt.name)}</h3>
+
+                <div class="point-meta" style="margin-top:0.85rem;">
+                  <div class="point-meta-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>${escapeHTML(pt.address)}</span>
+                  </div>
+                  <div class="point-meta-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>${escapeHTML(pt.hours)}</span>
+                  </div>
+                  <div class="point-meta-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span>${escapeHTML(pt.phone)}</span>
+                  </div>
+                </div>
+
+                <div class="tags-list" style="margin-top:0.95rem;">
+                  ${pt.materials.map((m) => `<span class="tag">${escapeHTML(m)}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="point-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-phone="${escapeHTML(pt.phone)}">
+                  Нөмірді көшіру
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-point="${pt.id}">
+                  Тапсыру шарты
+                </button>
+              </div>
+            </article>
+          `).join('');
+                    },
+
+                    renderMarketplace() {
+                        const grid = document.getElementById('marketGrid');
+                        const cat = Store.state.marketCategory;
+                        const type = Store.state.marketType;
+                        const query = Store.state.marketSearch.trim().toLowerCase();
+
+                        const filtered = Store.state.listings.filter((item) => {
+                            const matchCat = cat === 'all' || item.category === cat;
+                            const matchType = type === 'all' || item.type === type;
+                            const matchQuery =
+                                !query ||
+                                item.title.toLowerCase().includes(query) ||
+                                item.district.toLowerCase().includes(query) ||
+                                item.description.toLowerCase().includes(query);
+                            return matchCat && matchType && matchQuery;
+                        });
+
+                        if (!filtered.length) {
+                            grid.innerHTML = `
+              <div class="empty-state">
+                <strong>Бұл санатта әзірге хабарландыру жоқ</strong>
+                <p style="margin-top:0.35rem; font-size:0.88rem;">Бірінші болып өзіңізге керек емес жарамды затты жариялаңыз!</p>
+              </div>
+            `;
+                            return;
+                        }
+
+                        grid.innerHTML = filtered.map((item) => {
+                            const isGiven = item.status === 'given';
+                            const badgeClass = isGiven ? 'badge-given' : (item.type === 'free' ? 'badge-free' : 'badge-swap');
+                            const badgeText = isGiven ? 'Берілді' : (item.type === 'free' ? 'Тегін беремін' : 'Айырбас');
+
+                            return `
+              <article class="item-card ${isGiven ? 'given' : ''}">
+                <div class="item-media">
+                  ${item.image
+                                    ? `<img src="${item.image}" alt="${escapeHTML(item.title)}" />`
+                                    : `<div class="item-media-fallback">
+                          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                          </svg>
+                          <span>${escapeHTML(item.category)}</span>
+                        </div>`
+                                }
+                  <div class="item-badges">
+                    <span class="item-badge-pill ${badgeClass}">${badgeText}</span>
+                    <span class="item-badge-pill" style="background:rgba(15,23,42,0.68); color:#fff;">${escapeHTML(item.condition)}</span>
+                  </div>
+                </div>
+
+                <div class="item-body">
+                  <span class="item-cat">${escapeHTML(item.category)}</span>
+                  <h3 class="item-title">${escapeHTML(item.title)}</h3>
+                  <p class="item-desc">${escapeHTML(item.description)}</p>
+
+                  <div class="item-footer">
+                    <div class="item-location">
+                      <span>📍 ${escapeHTML(item.district)}</span>
+                      <span>${escapeHTML(item.createdAt)}</span>
+                    </div>
+
+                    <div class="item-btn-row">
+                      ${isGiven
+                                    ? `<button type="button" class="btn btn-secondary btn-sm" disabled>Иесі табылды</button>`
+                                    : `
+                            <button type="button" class="btn btn-primary btn-sm" data-contact-item="${item.id}">Байланысу</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-mark-given="${item.id}" title="Зат берілгенін белгілеу">Берілді</button>
+                          `
+                                }
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+                        }).join('');
+                    },
+
+                    renderVideos() {
+                        const grid = document.getElementById('videoGrid');
+                        const cat = Store.state.videoCategory;
+                        const filtered = UPCYCLING_VIDEOS.filter((v) => cat === 'all' || v.category === cat);
+
+                        grid.innerHTML = filtered.map((vid) => {
+                            const isCompleted = Store.state.completedVideos.includes(vid.id);
+                            const thumbUrl = `https://img.youtube.com/vi/${vid.youtubeId}/hqdefault.jpg`;
+
+                            return `
+              <article class="video-card">
+                <div class="video-thumb-wrap" data-play-video="${vid.id}" data-start="0" role="button" tabindex="0" aria-label="Бейнені ойнату: ${escapeHTML(vid.title)}">
+                  <img src="${thumbUrl}" alt="${escapeHTML(vid.title)}" loading="lazy" />
+                  <div class="play-overlay">
+                    <div class="play-circle">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="video-duration">${escapeHTML(vid.duration)}</span>
+                </div>
+
+                <div class="video-body">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                    <span class="badge badge-sea">${escapeHTML(vid.category)}</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Деңгейі: ${escapeHTML(vid.difficulty)}</span>
+                  </div>
+
+                  <h3 class="video-title">${escapeHTML(vid.title)}</h3>
+
+                  <div class="tags-list">
+                    ${vid.materials.map((m) => `<span class="tag">${escapeHTML(m)}</span>`).join('')}
+                  </div>
+
+                  <div class="timestamps-box">
+                    <span class="timestamps-label">Бейне бөлімдері (Таймкодтар):</span>
+                    ${vid.timestamps.map((ts) => `
+                      <button type="button" class="timestamp-btn" data-play-video="${vid.id}" data-start="${ts.seconds}">
+                        <span class="ts-code">${escapeHTML(ts.time)}</span>
+                        <span>${escapeHTML(ts.label)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="video-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-play-video="${vid.id}" data-start="0">
+                      Бейнені ашу
+                    </button>
+                    <button type="button" class="btn btn-sm ${isCompleted ? 'btn-completed' : 'btn-primary'}" data-toggle-video="${vid.id}">
+                      ${isCompleted ? '✓ Жасалды (+50 ұпай)' : 'Жасап көрдім (+50)'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+                        }).join('');
+                    }
+                };
+
+                /* ------------------------------------------------------------------------
+                   6. EVENT DELEGATION & INTERACTIVE CONTROLLERS
+                   ------------------------------------------------------------------------ */
+                function setupEventListeners() {
+                    // Theme Switcher
+                    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                        Store.state.theme = Store.state.theme === 'light' ? 'dark' : 'light';
+                        Store.save();
+                        Renderer.applyTheme();
+                    });
+
+                    // View Toggle: List vs Aktau Map
+                    const viewListBtn = document.getElementById('viewListBtn');
+                    const viewMapBtn = document.getElementById('viewMapBtn');
+                    const mapPanel = document.getElementById('aktauMapPanel');
+
+                    viewListBtn.addEventListener('click', () => {
+                        viewListBtn.classList.add('active');
+                        viewListBtn.setAttribute('aria-pressed', 'true');
+                        viewMapBtn.classList.remove('active');
+                        viewMapBtn.setAttribute('aria-pressed', 'false');
+                        mapPanel.classList.remove('visible');
+                    });
+
+                    viewMapBtn.addEventListener('click', () => {
+                        viewMapBtn.classList.add('active');
+                        viewMapBtn.setAttribute('aria-pressed', 'true');
+                        viewListBtn.classList.remove('active');
+                        viewListBtn.setAttribute('aria-pressed', 'false');
+                        mapPanel.classList.add('visible');
+                        Renderer.renderMapPins();
+                    });
+
+                    // Recycling Filters & Search
+                    document.getElementById('recyclingFilters').addEventListener('click', (e) => {
+                        const btn = e.target.closest('.pill');
+                        if (!btn) return;
+                        document.querySelectorAll('#recyclingFilters .pill').forEach((p) => p.classList.remove('active'));
+                        btn.classList.add('active');
+                        Store.state.recyclingFilter = btn.dataset.filter;
+                        Renderer.renderRecyclingPoints();
+                    });
+
+                    document.getElementById('recyclingSearch').addEventListener('input', (e) => {
+                        Store.state.recyclingSearch = e.target.value;
+                        Renderer.renderRecyclingPoints();
+                    });
+
+                    // Marketplace Filters & Search
+                    document.getElementById('marketCategoryFilters').addEventListener('click', (e) => {
+                        const btn = e.target.closest('.pill');
+                        if (!btn) return;
+                        document.querySelectorAll('#marketCategoryFilters .pill').forEach((p) => p.classList.remove('active'));
+                        btn.classList.add('active');
+                        Store.state.marketCategory = btn.dataset.cat;
+                        Renderer.renderMarketplace();
+                    });
+
+                    document.getElementById('marketTypeFilter').addEventListener('change', (e) => {
+                        Store.state.marketType = e.target.value;
+                        Renderer.renderMarketplace();
+                    });
+
+                    document.getElementById('marketSearch').addEventListener('input', (e) => {
+                        Store.state.marketSearch = e.target.value;
+                        Renderer.renderMarketplace();
+                    });
+
+                    // Video Filters
+                    document.getElementById('videoCategoryFilters').addEventListener('click', (e) => {
+                        const btn = e.target.closest('.pill');
+                        if (!btn) return;
+                        document.querySelectorAll('#videoCategoryFilters .pill').forEach((p) => p.classList.remove('active'));
+                        btn.classList.add('active');
+                        Store.state.videoCategory = btn.dataset.vcat;
+                        Renderer.renderVideos();
+                    });
+
+                    // Open Post Item Modal
+                    document.getElementById('openPostModalBtn').addEventListener('click', () => Modal.open('postItemModal'));
+                    document.getElementById('heroPostItemBtn').addEventListener('click', () => Modal.open('postItemModal'));
+
+                    // Image Upload FileReader Preview
+                    let uploadedImageBase64 = '';
+                    document.getElementById('itemImageInput').addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            uploadedImageBase64 = reader.result;
+                            document.getElementById('imageUploadLabel').textContent = `✓ Таңдалды: ${file.name}`;
+                        };
+                        reader.readAsDataURL(file);
+                    });
+
+                    // Post Item Form Submission & Validation
+                    document.getElementById('postItemForm').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const titleEl = document.getElementById('itemTitleInput');
+                        const contactEl = document.getElementById('itemContactInput');
+                        const descEl = document.getElementById('itemDescInput');
+
+                        let isValid = true;
+                        if (titleEl.value.trim().length < 3) {
+                            document.getElementById('fgTitle').classList.add('has-error');
+                            isValid = false;
+                        } else {
+                            document.getElementById('fgTitle').classList.remove('has-error');
+                        }
+
+                        if (!contactEl.value.trim()) {
+                            document.getElementById('fgContact').classList.add('has-error');
+                            isValid = false;
+                        } else {
+                            document.getElementById('fgContact').classList.remove('has-error');
+                        }
+
+                        if (!descEl.value.trim()) {
+                            document.getElementById('fgDesc').classList.add('has-error');
+                            isValid = false;
+                        } else {
+                            document.getElementById('fgDesc').classList.remove('has-error');
+                        }
+
+                        if (!isValid) return;
+
+                        Store.addListing({
+                            id: 'item-' + Date.now(),
+                            title: titleEl.value.trim(),
+                            category: document.getElementById('itemCategoryInput').value,
+                            condition: document.getElementById('itemConditionInput').value,
+                            type: document.getElementById('itemTypeInput').value,
+                            district: document.getElementById('itemDistrictInput').value,
+                            contact: contactEl.value.trim(),
+                            description: descEl.value.trim(),
+                            image: uploadedImageBase64,
+                            status: 'active',
+                            createdAt: 'Жаңа ғана'
+                        });
+
+                        e.target.reset();
+                        uploadedImageBase64 = '';
+                        document.getElementById('imageUploadLabel').textContent = 'Сурет таңдау үшін басыңыз (JPG, PNG)';
+                        Modal.close('postItemModal');
+                        Toast.show('Хабарландыру сәтті жарияланды (+30 эко-ұпай)!');
+                    });
+
+                    // Global Delegated Clicks (Cards, Map Pins, Modals)
+                    document.addEventListener('click', (e) => {
+                        // Close Modal Buttons
+                        const closeTarget = e.target.closest('[data-close-modal]');
+                        if (closeTarget) {
+                            Modal.close(closeTarget.dataset.closeModal);
+                            return;
+                        }
+
+                        // Backdrop click close
+                        if (e.target.classList.contains('modal-backdrop')) {
+                            Modal.close(e.target.id);
+                            return;
+                        }
+
+                        // Map Pin Click
+                        const pin = e.target.closest('[data-map-pin]');
+                        if (pin) {
+                            Store.state.selectedMapPointId = pin.dataset.mapPin;
+                            Renderer.renderMapPins();
+                            Renderer.renderRecyclingPoints();
+                            return;
+                        }
+
+                        // Scroll to point card from map
+                        const scrollPt = e.target.closest('[data-scroll-point]');
+                        if (scrollPt) {
+                            const card = document.getElementById(`card-${scrollPt.dataset.scrollPoint}`);
+                            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            return;
+                        }
+
+                        // Copy Phone
+                        const copyBtn = e.target.closest('[data-copy-phone]');
+                        if (copyBtn) {
+                            copyToClipboard(copyBtn.dataset.copyPhone);
+                            return;
+                        }
+
+                        // Open Point Details Modal
+                        const pointBtn = e.target.closest('[data-open-point]');
+                        if (pointBtn) {
+                            const pt = RECYCLING_POINTS.find((p) => p.id === pointBtn.dataset.openPoint);
+                            if (!pt) return;
+                            document.getElementById('pointModalTitle').textContent = pt.name;
+                            document.getElementById('pointModalBody').innerHTML = `
+              <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:1rem;">${escapeHTML(pt.note)}</p>
+              <div style="display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1.15rem;">
+                <div class="checklist-item">✅ <strong>1-қадам:</strong> Бөтелкелер мен ыдыстарды сұйықтықтан босатып, шайыңыз.</div>
+                <div class="checklist-item">✅ <strong>2-қадам:</strong> Орын үнемдеу үшін пластик бөтелкелер мен картон қораптарды сығымдаңыз.</div>
+                <div class="checklist-item">✅ <strong>3-қадам:</strong> Батареялар мен электрониканы тұрмыстық қоқыстан бөлек пакетке салыңыз.</div>
+              </div>
+              <div style="background:var(--bg-secondary); padding:0.9rem; border-radius:var(--radius-md); font-size:0.86rem;">
+                <div><strong>Мекенжай:</strong> ${escapeHTML(pt.address)}</div>
+                <div style="margin-top:0.25rem;"><strong>Жұмыс уақыты:</strong> ${escapeHTML(pt.hours)}</div>
+                <div style="margin-top:0.25rem;"><strong>Телефон:</strong> ${escapeHTML(pt.phone)}</div>
+              </div>
+            `;
+                            Modal.open('pointDetailModal');
+                            return;
+                        }
+
+                        // Contact Item Owner Modal
+                        const contactBtn = e.target.closest('[data-contact-item]');
+                        if (contactBtn) {
+                            const item = Store.state.listings.find((i) => i.id === contactBtn.dataset.contactItem);
+                            if (!item) return;
+                            document.getElementById('contactModalTitle').textContent = item.title;
+                            document.getElementById('contactModalBody').innerHTML = `
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">${escapeHTML(item.description)}</p>
+              <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); padding:1rem; border-radius:var(--radius-md); display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.15rem;">
+                <div><strong>Орналасқан жері:</strong> ${escapeHTML(item.district)}</div>
+                <div><strong>Заттың күйі:</strong> ${escapeHTML(item.condition)}</div>
+                <div><strong>Байланыс:</strong> <span style="color:var(--accent-emerald); font-weight:700;">${escapeHTML(item.contact)}</span></div>
+              </div>
+              <button type="button" class="btn btn-primary" style="width:100%;" data-copy-phone="${escapeHTML(item.contact)}">
+                Байланыс дерегін көшіру
+              </button>
+            `;
+                            Modal.open('contactItemModal');
+                            return;
+                        }
+
+                        // Mark Item as Given
+                        const givenBtn = e.target.closest('[data-mark-given]');
+                        if (givenBtn) {
+                            Store.markListingGiven(givenBtn.dataset.markGiven);
+                            return;
+                        }
+
+                        // Play YouTube Video Modal
+                        const playBtn = e.target.closest('[data-play-video]');
+                        if (playBtn) {
+                            const vid = UPCYCLING_VIDEOS.find((v) => v.id === playBtn.dataset.playVideo);
+                            const startSec = parseInt(playBtn.dataset.start || '0', 10);
+                            if (!vid) return;
+
+                            document.getElementById('videoModalTitle').textContent = vid.title;
+                            document.getElementById('videoModalBody').innerHTML = `
+              <div class="video-embed-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1&start=${startSec}&rel=0"
+                  title="${escapeHTML(vid.title)}"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div style="margin-top:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                <span style="font-size:0.86rem; color:var(--text-secondary);">
+                  Қажетті құралдар: ${vid.materials.map(escapeHTML).join(', ')}
+                </span>
+                <a href="https://www.youtube.com/watch?v=${vid.youtubeId}&t=${startSec}s" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  YouTube-та ашу ↗
+                </a>
+              </div>
+            `;
+                            Modal.open('videoPlayerModal');
+                            return;
+                        }
+
+                        // Toggle Video Completed
+                        const toggleVidBtn = e.target.closest('[data-toggle-video]');
+                        if (toggleVidBtn) {
+                            Store.toggleVideoCompleted(toggleVidBtn.dataset.toggleVideo);
+                        }
+                    });
+
+                    // Escape Key closes active modals
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            document.querySelectorAll('.modal-backdrop.open').forEach((m) => Modal.close(m.id));
+                        }
+                    });
+
+                    // ScrollSpy for Navigation Links
+                    const sections = ['recycling', 'marketplace', 'upcycling'];
+                    window.addEventListener('scroll', () => {
+                        const scrollPos = window.scrollY + 140;
+                        for (const secId of sections) {
+                            const el = document.getElementById(secId);
+                            if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+                                document.querySelectorAll('.nav-link').forEach((link) => {
+                                    link.classList.toggle('active', link.dataset.nav === secId);
+                                });
+                            }
+                        }
+                    }, { passive: true });
+                }
+
+                /* ------------------------------------------------------------------------
+                   7. APPLICATION BOOTSTRAP
+                   ------------------------------------------------------------------------ */
+                function init() {
+                    Renderer.applyTheme();
+                    Renderer.initDistrictSelect();
+                    Renderer.renderMetrics();
+                    Renderer.renderRecyclingPoints();
+                    Renderer.renderMarketplace();
+                    Renderer.renderVideos();
+                    setupEventListeners();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', init);
+                } else {
+                    init();
+                }
+            })();
+        </script>
+    </body>
+
+</html>
